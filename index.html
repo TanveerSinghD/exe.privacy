@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXE.PRIVACY // SECURITY MANIFEST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Default: CLASSIC PHOSPHOR (Green) */
+            --bg-color: #030804;
+            --ink-color: #33ff33;
+            --ink-muted: #148014;
+            --ink-soft: #082208;
+            --ink-line: #1b5e1b;
+            --crt-glow: 0 0 8px rgba(51, 255, 51, 0.4);
+            --crt-glow-strong: 0 0 20px rgba(51, 255, 51, 0.8);
+            --scan-color: rgba(51, 255, 51, 0.08);
+        }
+
+        /* Themes matching Budget.exe iOS */
+        .theme-classic {
+            --bg-color: #030804;
+            --ink-color: #33ff33;
+            --ink-muted: #148014;
+            --ink-soft: #082208;
+            --ink-line: #1b5e1b;
+            --crt-glow: 0 0 8px rgba(51, 255, 51, 0.4);
+            --crt-glow-strong: 0 0 20px rgba(51, 255, 51, 0.8);
+            --scan-color: rgba(51, 255, 51, 0.06);
+        }
+
+        .theme-amber {
+            --bg-color: #0c0802;
+            --ink-color: #ffb000;
+            --ink-muted: #aa6b00;
+            --ink-soft: #2d1e00;
+            --ink-line: #6e4600;
+            --crt-glow: 0 0 8px rgba(255, 176, 0, 0.4);
+            --crt-glow-strong: 0 0 20px rgba(255, 176, 0, 0.8);
+            --scan-color: rgba(255, 176, 0, 0.06);
+        }
+
+        .theme-green {
+            --bg-color: #020502;
+            --ink-color: #1eff1e;
+            --ink-muted: #0d8c0d;
+            --ink-soft: #051a05;
+            --ink-line: #0b4a0b;
+            --crt-glow: 0 0 8px rgba(30, 255, 30, 0.4);
+            --crt-glow-strong: 0 0 20px rgba(30, 255, 30, 0.8);
+            --scan-color: rgba(30, 255, 30, 0.06);
+        }
+
+        .theme-cyan {
+            --bg-color: #020810;
+            --ink-color: #00e6ff;
+            --ink-muted: #008fa3;
+            --ink-soft: #00252b;
+            --ink-line: #005a69;
+            --crt-glow: 0 0 8px rgba(0, 230, 255, 0.4);
+            --crt-glow-strong: 0 0 20px rgba(0, 230, 255, 0.8);
+            --scan-color: rgba(0, 230, 255, 0.06);
+        }
+
+        .theme-crimson {
+            --bg-color: #0a0202;
+            --ink-color: #ff3333;
+            --ink-muted: #991414;
+            --ink-soft: #2b0505;
+            --ink-line: #630e0e;
+            --crt-glow: 0 0 8px rgba(255, 51, 51, 0.4);
+            --crt-glow-strong: 0 0 20px rgba(255, 51, 51, 0.8);
+            --scan-color: rgba(255, 51, 51, 0.06);
+        }
+
+        .theme-c64 {
+            --bg-color: #05051c;
+            --ink-color: #a0a0ff;
+            --ink-muted: #6060c0;
+            --ink-soft: #121235;
+            --ink-line: #303080;
+            --crt-glow: 0 0 8px rgba(160, 160, 255, 0.4);
+            --crt-glow-strong: 0 0 20px rgba(160, 160, 255, 0.8);
+            --scan-color: rgba(160, 160, 255, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #000;
+            color: var(--ink-color);
+            font-family: 'Share Tech Mono', 'Courier New', Courier, monospace;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-shadow: var(--crt-glow);
+        }
+
+        /* CRT Screen Monitor Overlay Frame */
+        .crt-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-width: 1200px;
+            max-height: 850px;
+            border: 24px solid #1c1c1c;
+            border-radius: 12px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8), inset 0 0 100px #000;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .crt-container {
+                border: 0;
+                border-radius: 0;
+                max-height: 100%;
+            }
+        }
+
+        /* Screen Tube Curve Overlay */
+        .crt-container::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 20;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        /* Screen Glass Reflection & Glow */
+        .crt-container::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.3) 120%);
+            z-index: 21;
+            pointer-events: none;
+        }
+
+        /* Vignette Shadow Frame */
+        .vignette {
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.9);
+            z-index: 22;
+            pointer-events: none;
+        }
+
+        /* Scanline scrolling effect */
+        .scanlines {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, var(--scan-color) 10%, transparent 20%);
+            background-size: 100% 500px;
+            animation: scanline 8s linear infinite;
+            z-index: 19;
+            pointer-events: none;
+        }
+
+        /* Screen Flicker */
+        .screen-flicker {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            animation: flicker 0.15s infinite;
+            z-index: 10;
+        }
+
+        /* Top Status Bar */
+        header {
+            padding: 10px 16px;
+            border-bottom: 2px double var(--ink-line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            letter-spacing: 1px;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        header .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        header .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--ink-color);
+            border-radius: 50%;
+            box-shadow: var(--crt-glow-strong);
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Main View Container */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* Scrollbar styling */
+        main::-webkit-scrollbar {
+            width: 8px;
+        }
+        main::-webkit-scrollbar-track {
+            background: var(--ink-soft);
+        }
+        main::-webkit-scrollbar-thumb {
+            background: var(--ink-line);
+            border: 1px solid var(--ink-color);
+        }
+
+        /* Typography Styles */
+        h1, h2, h3 {
+            font-weight: normal;
+            letter-spacing: 1.5px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        h1 { font-size: 24px; border-bottom: 1px solid var(--ink-line); padding-bottom: 6px; margin-bottom: 20px; }
+        h2 { font-size: 16px; margin-top: 24px; border-left: 3px solid var(--ink-color); padding-left: 10px; }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 16px;
+            color: var(--ink-color);
+            font-size: 14px;
+        }
+
+        ul {
+            list-style: square;
+            margin-left: 20px;
+            margin-bottom: 18px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .muted {
+            color: var(--ink-muted);
+        }
+
+        /* CLI Output Logs panel */
+        .output-log-line {
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+
+        /* Theme selector button group */
+        .theme-selector-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0 5px 0;
+        }
+
+        .terminal-btn {
+            background-color: var(--ink-soft);
+            border: 1px solid var(--ink-line);
+            padding: 8px 16px;
+            color: var(--ink-color);
+            font-family: inherit;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.2s;
+            text-shadow: var(--crt-glow);
+            outline: none;
+            font-size: 12px;
+        }
+
+        .terminal-btn:hover {
+            background-color: var(--ink-color);
+            color: var(--bg-color);
+            box-shadow: var(--crt-glow-strong);
+            font-weight: bold;
+        }
+
+        /* Footer elements */
+        footer {
+            padding: 12px 20px;
+            border-top: 1px solid var(--ink-soft);
+            text-align: center;
+            font-size: 11px;
+            color: var(--ink-muted);
+            letter-spacing: 1.5px;
+        }
+
+        /* Keyframes Animations */
+        @keyframes scanline {
+            0% { background-position: 0 -500px; }
+            100% { background-position: 0 100%; }
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.992; }
+            50% { opacity: 0.985; }
+            100% { opacity: 0.992; }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+    </style>
+</head>
+<body class="theme-classic">
+
+    <div class="crt-container">
+        <!-- CRT Visual effects -->
+        <div class="vignette"></div>
+        <div class="scanlines"></div>
+
+        <div class="screen-flicker">
+            <!-- Header bar -->
+            <header>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>EXE_PRIVACY_MANIFEST</span>
+                </div>
+                <div id="sys-time">DATE: 2026-06-09 00:00:00</div>
+                <div id="active-theme-label">THEME: CLASSIC_PHOSPHOR</div>
+            </header>
+
+            <!-- Main Content viewport -->
+            <main id="terminal-viewport">
+                <h1>[PRIVACY_POLICY] SECURITY & DATA SOVEREIGNTY</h1>
+                
+                <p class="muted">LAST REVISION: JUNE 2026 • MANIFEST VERSION 1.0.0</p>
+                <p>This document details the telemetry and storage coordinates for applications developed under the <strong>.exe</strong> framework. Our architecture enforces a local-first policy to preserve absolute user data sovereignty.</p>
+
+                <h2>1. PRINCIPLE OF ABSOLUTE LOCAL RESIDENCY</h2>
+                <p>All database registers, expense tracking logs, budgets, configurations, and transaction records generated in any .exe application are written and stored exclusively inside the local sandboxed storage environment of your device.</p>
+                <ul>
+                    <li><strong>No Server Logs:</strong> We do not run external web services, tracking databases, or telemetry APIs to collect your entries.</li>
+                    <li><strong>No Accounts Required:</strong> You do not need to register, provide an email address, or link your phone number to boot or run the application.</li>
+                </ul>
+
+                <h2>2. INTERMEDIARY SERVICE INTEGRATIONS</h2>
+                <p>To preserve your freedom of backup and system integrations, we provide optional, user-initiated external pathways:</p>
+                <ul>
+                    <li><strong>iCloud Backups:</strong> If you manually execute a cloud backup, your database file is securely encoded and exported directly into your private Apple iCloud Drive container. The developer has zero keys or visibility into your container.</li>
+                    <li><strong>Weather Services:</strong> If the application displays local weather metrics, location data is processed on-device via the system's CoreLocation framework to make a direct API call to Open-Meteo. Your coordinates are never logged or stored.</li>
+                </ul>
+
+                <h2>3. TRACKING AND TELEMETRY</h2>
+                <p>We do not track you. Our applications contain no Google Analytics, no Meta SDK tracking pixels, and no third-party behavioral profiling code. Telemetry is limited strictly to opt-in Apple CrashReporter logs generated through iOS system-level diagnostic options.</p>
+
+                <h2>4. CHILDREN'S PRIVACY</h2>
+                <p>Since we do not collect, process, index, or store any personal information of any kind from any user, our applications are fully compliant with privacy laws globally, including COPPA and GDPR regulations.</p>
+
+                <h2>5. SECURITY MANIFEST CONTACT</h2>
+                <p>If you have questions regarding this security manifest or wish to request details about the code compilation configuration, contact our network coordinator node directly at: <strong>tanveersinghd@gmail.com</strong>.</p>
+
+                <br>
+                <hr style="border: 0; border-top: 1px dashed var(--ink-line); margin-bottom: 20px;">
+
+                <!-- Interface Theme switcher panel -->
+                <h2>[MONITOR_THEME_CONFIGURATION]</h2>
+                <p>Switch retro screen schemes:</p>
+                <div class="theme-selector-panel">
+                    <button class="terminal-btn" onclick="changeTheme('classic', 'CLASSIC PHOSPHOR')">Phosphor</button>
+                    <button class="terminal-btn" onclick="changeTheme('amber', 'MATRIX AMBER')">Amber</button>
+                    <button class="terminal-btn" onclick="changeTheme('green', 'TERMINAL GREEN')">Matrix Green</button>
+                    <button class="terminal-btn" onclick="changeTheme('cyan', 'FALLOUT BLUE')">Fallout Blue</button>
+                    <button class="terminal-btn" onclick="changeTheme('crimson', 'CRIMSON HACKER')">Crimson</button>
+                    <button class="terminal-btn" onclick="changeTheme('c64', 'COMMODORE 64')">C64</button>
+                </div>
+                <div id="cli-output-logs" style="margin-top: 15px;"></div>
+            </main>
+
+            <!-- Footer links -->
+            <footer>
+                EXE APPLICATIONS SECURE MANIFEST SYSTEM • ALL RIGHTS RESERVED
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Set live system time
+        function updateTime() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('sys-time').innerText = `DATE: ${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Theme changer
+        function changeTheme(themeClass, label) {
+            document.body.className = '';
+            document.body.classList.add(`theme-${themeClass}`);
+            document.getElementById('active-theme-label').innerText = `THEME: ${label.replace(' ', '_')}`;
+            appendLog(`System theme changed to: ${label}`);
+        }
+
+        // Append log helper
+        function appendLog(text) {
+            const logs = document.getElementById('cli-output-logs');
+            logs.innerHTML = `<div class="output-log-line"><span style="color: var(--ink-muted)">>> </span>${text}</div>`;
+            
+            // Scroll viewport to bottom
+            const viewport = document.getElementById('terminal-viewport');
+            viewport.scrollTop = viewport.scrollHeight;
+        }
+    </script>
+</body>
+</html>
